@@ -14,11 +14,26 @@ with open(FILE, "r") as f:
     except json.JSONDecodeError:
         expenses = []
 
+def delete_expense(desc):
+    global expenses
+    update_data = [e for e in expenses if e["description"].lower() != desc.lower()]
+
+    if len(update_data) == len(expenses):
+        print(f"No expense found with description '{desc}'")    
+
+    else:
+        expenses = update_data
+        with open(FILE, "w") as f:
+            json.dump(update_data, f, indent=4)
+
+    print(f"Expense with description '{desc}' deleted successfully!")
+
 while True:
     print("\n1. Add Expense: ")
     print("2. View All Expense: ")
     print("3. View Total Expense: ")
-    print("4. Exit: ")
+    print("4. Delete Expense: ")
+    print("5. Exit: ")
 
     choice = input("Enter Your Choice: ")
 
@@ -64,6 +79,10 @@ while True:
         print(f"\nTotal Expenses: {total}")
 
     elif choice == "4":
+        desc = input("Enter description of expense to delete: ")
+        delete_expense(desc)
+
+    elif choice == "5":
         break
 
     else:
